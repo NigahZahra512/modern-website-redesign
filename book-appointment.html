@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment — Zubaid Tailors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14201A;
+    --ivory:#F4EFE6;
+    --gold:#B08D57;
+    --thread:#7A1E28;
+    --thread-dark:#5E1620;
+    --green-deep:#0F2E23;
+    --green-mid:#1E4638;
+    --line: rgba(176,141,87,0.35);
+    --field-border:#D8D0BE;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  .container{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(244,239,230,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:0.08em; text-transform:uppercase;}
+  .logo span{color:var(--thread);}
+  .nav-links{display:flex; gap:36px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--thread-dark); background:var(--thread-dark); color:var(--ivory);
+    padding:9px 22px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    transition:all .3s ease;
+  }
+  .nav-cta:hover{background:transparent; color:var(--thread-dark);}
+
+  /* PAGE BANNER */
+  .page-banner{
+    padding:170px 0 70px; background:var(--ivory); position:relative;
+  }
+  .breadcrumb{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#6b6155; margin-bottom:18px;}
+  .breadcrumb a{color:var(--thread);}
+  .breadcrumb a:hover{text-decoration:underline;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.28em; text-transform:uppercase; color:var(--thread);
+    display:flex; align-items:center; gap:12px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:36px; height:1px; background:var(--thread);}
+  .page-banner h1{font-size:clamp(36px,5vw,58px); max-width:700px; line-height:1.1;}
+  .page-banner p.lead{
+    margin-top:18px; max-width:520px; font-size:16px; line-height:1.8; color:#4a564f; font-weight:300;
+  }
+
+  /* BOOKING SECTION */
+  .booking{padding:20px 0 130px;}
+  .booking-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:flex-start;}
+
+  .info-card{
+    background:var(--green-deep); color:var(--ivory);
+    padding:42px 36px; position:sticky; top:120px;
+  }
+  .info-card h3{font-size:24px; margin-bottom:16px;}
+  .info-card p{font-size:14px; line-height:1.8; color:rgba(244,239,230,0.65); margin-bottom:28px;}
+  .info-list{display:flex; flex-direction:column; gap:18px;}
+  .info-list div{border-bottom:1px solid rgba(176,141,87,0.25); padding-bottom:16px;}
+  .info-list .lbl{color:var(--gold); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; display:block; margin-bottom:6px;}
+  .info-list .val{font-size:14px;}
+  .info-steps{margin-top:30px; display:flex; flex-direction:column; gap:14px;}
+  .info-steps div{display:flex; gap:12px; align-items:baseline; font-size:13px; color:rgba(244,239,230,0.75);}
+  .info-steps span{color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:16px;}
+
+  /* FORM CARD - styled like the original site's light bordered form */
+  .form-card{
+    background:#ffffff; border:1px solid var(--field-border);
+    padding:48px 44px; box-shadow:0 18px 50px rgba(20,32,26,0.06);
+  }
+  .form-card h3{font-size:24px; margin-bottom:6px;}
+  .form-card > p{font-size:14px; color:#6b6155; margin-bottom:32px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .field{margin-bottom:22px;}
+  .field label{
+    display:block; font-size:14px; font-weight:500; color:var(--ink); margin-bottom:8px;
+    font-family:'Jost',sans-serif;
+  }
+  .field label .req{color:var(--thread);}
+  .field .phone-wrap{display:flex; border:1px solid var(--field-border); background:#fff;}
+  .field .phone-code{
+    display:flex; align-items:center; gap:6px; padding:0 14px; font-size:14px; color:var(--ink);
+    border-right:1px solid var(--field-border); background:#FAF7F0; white-space:nowrap;
+  }
+  .field .phone-wrap input{border:none; padding:13px 14px;}
+  .field input, .field textarea, .field select{
+    width:100%; background:#fff; border:1px solid var(--field-border); border-radius:2px;
+    color:var(--ink); padding:13px 14px; font-family:'Jost',sans-serif; font-size:14px; font-weight:300;
+    transition:border-color .2s ease;
+  }
+  .field select{
+    appearance:none; -webkit-appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%237A1E28' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 16px center;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{outline:none; border-color:var(--thread);}
+  .field textarea{resize:none; height:100px;}
+  .field input[type="date"]{color-scheme:light;}
+
+  .submit-btn{
+    background:var(--thread-dark); color:var(--ivory); border:1px solid var(--thread-dark);
+    padding:16px 34px; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; font-weight:500;
+    cursor:pointer; width:100%; margin-top:6px; transition:all .3s ease;
+  }
+  .submit-btn:hover{background:#4a1119; border-color:#4a1119;}
+
+  /* FLOATING CALL BUTTON - like original site */
+  .float-call{
+    position:fixed; right:26px; bottom:26px; z-index:60;
+    width:56px; height:56px; border-radius:50%;
+    background:#1FA855; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(0,0,0,0.28);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(31,168,85,0.45), 0 10px 26px rgba(0,0,0,0.28);}
+    70%{box-shadow:0 0 0 14px rgba(31,168,85,0), 0 10px 26px rgba(0,0,0,0.28);}
+    100%{box-shadow:0 0 0 0 rgba(31,168,85,0), 0 10px 26px rgba(0,0,0,0.28);}
+  }
+
+  footer{background:var(--ink); border-top:1px solid rgba(176,141,87,0.2); padding:34px 0; text-align:center;}
+  footer p{font-size:12px; letter-spacing:0.08em; color:rgba(244,239,230,0.45);}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .booking-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .info-card{position:static;}
+    .form-card{padding:34px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="zubaid-tailors-redesign.html" class="logo">ZUBAID <span>TAILORS</span></a>
+    <div class="nav-links">
+      <a href="zubaid-tailors-redesign.html#services">Services</a>
+      <a href="zubaid-tailors-redesign.html#process">Process</a>
+      <a href="zubaid-tailors-redesign.html#story">About Us</a>
+      <a href="zubaid-tailors-redesign.html#gallery">Gallery</a>
+      <a href="zubaid-tailors-redesign.html#contact">Contact Us</a>
+    </div>
+    <a href="book-appointment.html" class="nav-cta">Book Now</a>
+  </div>
+</nav>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="zubaid-tailors-redesign.html">Home</a> &nbsp;/&nbsp; Book Appointment</div>
+    <div class="eyebrow">Reserve Your Fitting</div>
+    <h1>Book your appointment</h1>
+    <p class="lead">Tell us a little about what you need and pick a date that suits you. Our team will confirm your appointment shortly after you submit the form.</p>
+  </div>
+</section>
+
+<section class="booking">
+  <div class="container booking-grid">
+
+    <div class="info-card">
+      <h3>Visit Us</h3>
+      <p>Prefer to speak with us directly? Reach out any time on the details below.</p>
+      <div class="info-list">
+        <div><span class="lbl">Location</span><span class="val">Abu Dhabi, UAE · P.O. Box 4772</span></div>
+        <div><span class="lbl">Phone</span><span class="val">+971 50 326 6786 · 026211788</span></div>
+        <div><span class="lbl">Email</span><span class="val">info@zubaidtailors.com</span></div>
+      </div>
+      <div class="info-steps">
+        <div><span>01</span> We review your request within 24 hours</div>
+        <div><span>02</span> Our team confirms your date and time</div>
+        <div><span>03</span> You visit us for your fitting</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Appointment Details</h3>
+      <p>Fields marked <span style="color:var(--thread);">*</span> are required.</p>
+      <form onsubmit="return false;">
+        <div class="form-row">
+          <div class="field">
+            <label>Name <span class="req">*</span></label>
+            <input type="text" placeholder="Enter full name" required>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="youremail@gmail.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Phone <span class="req">*</span></label>
+          <div class="phone-wrap">
+            <span class="phone-code">🇵🇰 +971</span>
+            <input type="tel" placeholder="xx xxx xxxx" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Appointment Date <span class="req">*</span></label>
+            <input type="date" required>
+          </div>
+          <div class="field">
+            <label>Appointment Time <span class="req">*</span></label>
+            <select required>
+              <option value="" disabled selected>Select available time</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>02:00 PM</option>
+              <option>03:00 PM</option>
+              <option>04:00 PM</option>
+              <option>05:00 PM</option>
+              <option>06:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Service Needed <span class="req">*</span></label>
+          <select required>
+            <option value="" disabled selected>Select service type</option>
+            <option>Custom Tailoring</option>
+            <option>Suit Resizing</option>
+            <option>Swarovski Embroidery</option>
+            <option>Bridal Wear</option>
+            <option>Alterations</option>
+            <option>Repairs</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Message</label>
+          <textarea placeholder="No. of pieces, and tell us more about your request..."></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">Book Appointment</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<a class="float-call" href="tel:+971503266786" aria-label="Call Zubaid Tailors">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6.6 10.8C7.9 13.4 10.1 15.5 12.7 16.9L14.7 14.9C14.9 14.7 15.3 14.6 15.6 14.7C16.6 15 17.6 15.2 18.7 15.2C19.2 15.2 19.6 15.6 19.6 16.1V19.6C19.6 20.1 19.2 20.5 18.7 20.5C9.9 20.5 2.9 13.5 2.9 4.7C2.9 4.2 3.3 3.8 3.8 3.8H7.3C7.8 3.8 8.2 4.2 8.2 4.7C8.2 5.8 8.4 6.8 8.7 7.8C8.8 8.1 8.7 8.5 8.5 8.7L6.6 10.8Z" fill="white"/>
+  </svg>
+</a>
+
+<footer>
+  <p>© 2026 Zubaid Tailoring &amp; Embroidery — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
